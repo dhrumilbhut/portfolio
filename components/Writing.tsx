@@ -1,8 +1,8 @@
 import { getMediumPosts } from '@/lib/medium';
 import WritingList, { type WritingEntry } from '@/components/WritingList';
 
-// Server component: the latest Medium posts (newest first, capped in
-// lib/medium.ts), read from the Medium RSS feed with a saved fallback.
+// Server component: the latest Medium posts (newest first), read from the
+// Medium RSS feed with a saved fallback (lib/medium.ts).
 const Writing = async () => {
   const posts = await getMediumPosts();
 

@@ -44,7 +44,7 @@ The "years in production" figure is not hardcoded: it is calculated from `career
 
 ## Writing
 
-Posts live on [Medium](https://medium.com/@dhrumilbhut). The home page reads the Medium RSS feed (`lib/medium.ts`) and shows the latest 5, refreshed daily, so a new Medium post appears on the site within a day without a code change.
+Posts live on [Medium](https://medium.com/@dhrumilbhut). The home page reads the Medium RSS feed (`lib/medium.ts`) and shows the latest 3, with the rest (up to the 10 Medium's feed carries) behind a "View all" toggle. It refreshes daily, so a new Medium post appears on the site within a day without a code change.
 
 `lib/external-posts.ts` holds saved copies of those posts. They are used if Medium cannot be reached, and an entry whose `link` matches a feed post overrides its title, preview and tags (useful for a hand-written preview, or a title Medium truncates in its feed).
 

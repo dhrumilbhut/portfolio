@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowUpRight } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { useInView } from '@/hooks/useInView';
 import Section from '@/components/SectionHeading';
 import { site } from '@/lib/site';
@@ -65,26 +66,52 @@ const WritingRow = ({ entry, index }: { entry: WritingEntry; index: number }) =>
   );
 };
 
-const WritingList = ({ entries }: { entries: WritingEntry[] }) => (
-  <Section
-    id="blogs"
-    title="Writing"
-    tagline="Notes from Production"
-    action={
-      <a
-        href={site.medium}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-[13px] text-muted hover:text-foreground transition-colors whitespace-nowrap"
-      >
-        All posts on Medium ↗
-      </a>
-    }
-  >
-    {entries.map((entry, i) => (
-      <WritingRow key={entry.href} entry={entry} index={i} />
-    ))}
-  </Section>
-);
+// Posts shown before the "View all" toggle is opened.
+const INITIAL_COUNT = 3;
+
+const WritingList = ({ entries }: { entries: WritingEntry[] }) => {
+  // Older posts start collapsed, like Other Projects.
+  const [showAll, setShowAll] = useState(false);
+  const first = entries.slice(0, INITIAL_COUNT);
+  const rest = entries.slice(INITIAL_COUNT);
+
+  return (
+    <Section id="blogs" title="Writing" tagline="Notes from Production">
+      <div>
+        {first.map((entry, i) => (
+          <WritingRow key={entry.href} entry={entry} index={i} />
+        ))}
+      </div>
+      {showAll && rest.length > 0 && (
+        <div id="more-writing" className="border-t border-dashed border-border mt-4 pt-4">
+          {rest.map((entry, i) => (
+            <WritingRow key={entry.href} entry={entry} index={i} />
+          ))}
+        </div>
+      )}
+      <div className="flex flex-wrap justify-center gap-3 mt-8">
+        {rest.length > 0 && (
+          <button
+            type="button"
+            onClick={() => setShowAll((s) => !s)}
+            aria-expanded={showAll}
+            aria-controls="more-writing"
+            className="btn-primary"
+          >
+            {showAll ? 'Show less' : `View all ${entries.length} posts`}
+            <ChevronDown
+              className={`w-4 h-4 transition-transform duration-200 ${showAll ? 'rotate-180' : ''}`}
+              aria-hidden="true"
+            />
+          </button>
+        )}
+        <a href={site.medium} target="_blank" rel="noopener noreferrer" className="btn-secondary">
+          Read more on Medium
+          <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+        </a>
+      </div>
+    </Section>
+  );
+};
 
 export default WritingList;

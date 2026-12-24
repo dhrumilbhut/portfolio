@@ -58,4 +58,13 @@ export const savedPosts: ExternalPost[] = [
       'Describes a system enabling voice-to-code generation through a hybrid architecture supporting both REST APIs and the Model Context Protocol (MCP), emphasising structured AI communication for developer collaboration.',
     link: 'https://dhrumilbhut.medium.com/transforming-voice-into-code-building-an-ai-powered-voice-coding-assistant-with-hybrid-mcp-958ade5893cb',
   },
+  {
+    // Title kept exactly as published on Medium.
+    title: 'Execution Context in JavaScript \u2014 How JavaScript code gets executed',
+    date: '2023-05-11',
+    tags: ['JavaScript', 'JavaScript Tips', 'JavaScript Development', 'Programming'],
+    preview:
+      'All JavaScript code needs to be hosted and run in some kind of environment. In most cases, that environment would be web browser.',
+    link: 'https://dhrumilbhut.medium.com/execution-context-in-javascript-how-javascript-code-gets-executed-895171e27e52',
+  },
 ];

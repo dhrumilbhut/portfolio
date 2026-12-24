@@ -1,8 +1,8 @@
 import { savedPosts, type ExternalPost } from "@/lib/external-posts";
 import { site } from "@/lib/site";
 
-// How many posts the Writing section shows.
-const POST_LIMIT = 5;
+// Medium's feed carries the latest 10 posts; the Writing section shows 3 of
+// them up front and the rest behind its "View all" toggle.
 
 // Medium tags arrive as slugs ("backend-engineering"); these words keep
 // their capitals when turned into labels.
@@ -98,9 +98,9 @@ export async function getMediumPosts(): Promise<ExternalPost[]> {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const posts = parseMediumFeed(await res.text());
     if (posts.length === 0) throw new Error("feed contained no posts");
-    return posts.sort(byDateDesc).slice(0, POST_LIMIT);
+    return posts.sort(byDateDesc);
   } catch (err) {
     console.warn(`Medium feed unavailable, using saved posts: ${(err as Error).message}`);
-    return [...savedPosts].sort(byDateDesc).slice(0, POST_LIMIT);
+    return [...savedPosts].sort(byDateDesc);
   }
 }
