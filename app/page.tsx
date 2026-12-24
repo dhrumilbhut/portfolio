@@ -14,6 +14,7 @@ const personJsonLd = {
   name: site.name,
   url: site.url,
   jobTitle: site.jobTitle,
+  worksFor: { "@type": "Organization", name: "ZURU" },
   email: `mailto:${site.email}`,
   sameAs: [site.github, site.linkedin],
 };

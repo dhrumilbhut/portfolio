@@ -16,21 +16,20 @@ type Role = {
 
 const roles: Role[] = [
   {
-    title: 'Backend Engineer',
+    title: 'Product Engineer',
     company: 'ZURU',
     period: '08/2023 to Present',
     location: 'Ahmedabad',
     current: true,
     description:
-      "In-house product engineering for ZURU's consumer brands (X-Shot, Bunch O Balloons, Robo Alive).",
+      "In-house platforms for ZURU's consumer brands (X-Shot, Bunch O Balloons, Robo Alive).",
     bullets: [
-      "Own the backend for ZURU's in-house brand platforms. Built the brand asset library from scratch for 20+ brands and 20K+ media assets. Rewrote multi-filter retrieval with CTEs, cutting query time by 40% and API response time by 20%. Lambda-based preview generation cut compute costs by ~20% and load times by ~30%.",
-      'Built the async media publishing pipeline across Instagram, TikTok and YouTube, using BullMQ and Redis for job scheduling with deduplication, retries and concurrency limits, and RabbitMQ consumers to run publishing outside the request lifecycle. Added a webhook ingestion service that fans out real-time Instagram and TikTok events to internal consumers without coupling to the external API contract.',
-      "Designed two independent rate-limiting middleware chains, one for inbound traffic and one for outbound platform quotas, with no cross-interference. Respects Meta's 1,000 req/hr cap and YouTube's 10K quota/day; the YouTube analytics sync covers 1,000+ channels without quota violations.",
-      'Built Creator Discovery so researchers can shortlist Instagram and TikTok creators and add up to 50 to a campaign in one transaction, matching existing records, creating new ones, and caching expiring marketplace photos in S3.',
-      'Built a 10-level campaign folder hierarchy using recursive CTEs for depth and breadcrumbs, with cycle prevention and per-brand Postgres advisory locks so concurrent moves cannot corrupt the tree.',
+      "Owned the Creator Portal end to end as a new creator-facing product area of ZURU's own platform, building the APIs and their frontend integration: separate credential store, passwordless magic-link auth, three session personas, and a challenge video review state machine backed by 450 unit tests, plus level-up notifications.",
+      "Own the backend for ZURU's in-house brand platforms. Built the brand asset library from scratch with brand teams for 20+ brands and 20K+ media assets: schema, 25+ APIs, brand-level RBAC and nested folders (recursive CTEs, cycle prevention). Rewrote multi-filter retrieval with CTEs, cutting query time by 40% and API response time by 20%. Built watermarking (sync for images, MediaConvert for video) and Lambda-based previews that cut compute cost by ~20% and load times by ~30%.",
+      'Led the R&D and design of the licensor approval workflow with product owners and brand teams, a core feature used by internal licensor reviewers, through to production: a dual state machine for projects and assets, a DB trigger that recalculates project status, core columns plus JSONB for per-category fields, single and bulk review with version history, and write access enforced per brand.',
+      "Built the async publishing pipeline that posts content to influencers' own Instagram, TikTok and YouTube accounts with BullMQ, Redis and RabbitMQ (deduplication, retries, concurrency limits), plus a webhook ingestion service for real-time Instagram and TikTok events. Designed separate inbound and outbound rate-limiting chains that respect Meta's 1,000 req/hr and YouTube's 10K/day limits, so the YouTube analytics sync covers 1,000+ channels with no quota violations.",
+      'Built Creator Discovery with research and marketing teams so internal researchers can shortlist Instagram and TikTok creators and add up to 50 to a campaign in one atomic transaction, caching expiring photos in S3. Built the 10-level campaign folder hierarchy with recursive CTEs and per-brand Postgres advisory locks so concurrent moves cannot corrupt the tree.',
       'Implemented Azure AD SSO with domain restriction and least-privilege self-provisioning, a session dashboard with remote force-logout, immediate revocation on disable or delete, and an RBAC matrix of about 130 permissions across 7 roles.',
-      'Designed the schema and dual state machine for a multi-party licensor approval workflow: separate status lifecycles for projects and individual assets, hybrid core columns and JSONB for dynamic per-category fields, bulk asset review actions and role-based write access enforced at the brand level.',
     ],
   },
 ];

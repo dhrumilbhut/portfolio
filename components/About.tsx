@@ -65,17 +65,20 @@ const About = ({ serverYears }: { serverYears: number }) => {
         <div ref={bodyRef} style={bodyReveal} className="grid md:grid-cols-2 gap-12 md:gap-16 mt-12">
           {/* Left — serif statement */}
           <h2 className="font-serif font-medium text-4xl md:text-5xl leading-[1.15] text-foreground">
-            I build backends that stay up under load, and AI pipelines that{' '}
-            <em className="text-accent-light">show their work</em>.
+            I build backend systems that{' '}
+            <em className="text-accent-light">stay correct</em> when things fail, plus the UI that uses them.
           </h2>
 
           {/* Right — summary, stats grid, currently, education */}
           <div>
+            <p className="text-[15px] text-muted leading-relaxed mb-4">
+              Product Engineer with {formatYears(years)} years in production, backend-heavy full stack. I build
+              backend systems that stay correct when things fail, plus the UI that uses them, working with brand,
+              research, product and growth teams.
+            </p>
             <p className="text-[15px] text-muted leading-relaxed mb-10">
-              Backend and AI Engineer with {formatYears(years)} years in production. Builds distributed systems and LLM
-              infrastructure that stay correct when things fail. Stack:{' '}
-              <strong className="text-foreground font-semibold">Node.js, TypeScript, Python</strong>. AI
-              infra: <strong className="text-foreground font-semibold">RAG pipelines, LLM evaluation</strong>.
+              Stack: <strong className="text-foreground font-semibold">Node.js, TypeScript, Python</strong>. Applied
+              AI: <strong className="text-foreground font-semibold">RAG, LLM evaluation</strong>.
             </p>
 
             {/* Stats — bordered 2×2 grid (cells 2/4 get a left rule, 3/4 a top rule) */}
@@ -95,8 +98,8 @@ const About = ({ serverYears }: { serverYears: number }) => {
                 Currently
               </p>
               <p className="text-[15px] text-muted leading-relaxed">
-                <strong className="text-foreground font-semibold">Backend Engineer at ZURU</strong>. In-house
-                product engineering for ZURU&apos;s consumer brands (X-Shot, Bunch O Balloons, Robo Alive).
+                <strong className="text-foreground font-semibold">Product Engineer at ZURU</strong>. In-house
+                platforms for ZURU&apos;s consumer brands (X-Shot, Bunch O Balloons, Robo Alive).
               </p>
             </div>
 

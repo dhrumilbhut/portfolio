@@ -17,7 +17,7 @@ const categories: SkillCategory[] = [
   },
   {
     title: 'Backend & Infra',
-    skills: ['Node.js', 'Express.js', 'FastAPI', 'AWS (Lambda, S3)', 'Docker', 'Docker Compose', 'CI/CD', 'Azure AD SSO'],
+    skills: ['Node.js', 'Express.js', 'FastAPI', 'AWS (Lambda, S3)', 'Docker', 'Docker Compose', 'CI/CD', 'Azure AD SSO', 'Frontend Integration'],
     span: 'md:col-span-3',
   },
   {
@@ -26,7 +26,7 @@ const categories: SkillCategory[] = [
     span: 'md:col-span-2',
   },
   {
-    title: 'AI Infrastructure',
+    title: 'Applied AI',
     skills: ['RAG Pipelines', 'pgvector', 'Embeddings', 'LLM Evaluation', 'OpenAI API'],
     span: 'md:col-span-2',
   },
@@ -49,7 +49,7 @@ const SkillCard = ({ category, index }: { category: SkillCategory; index: number
       <div className="flex items-start justify-between gap-3">
         <h3 className="font-serif font-medium text-xl text-foreground">{category.title}</h3>
         <span className="font-mono text-[10px] tracking-[0.25em] uppercase text-muted/60 pt-1.5">
-          Cat—{String.fromCharCode(65 + index)}
+          Cat-{String.fromCharCode(65 + index)}
         </span>
       </div>
       <div className="flex flex-wrap gap-2">

@@ -1,9 +1,9 @@
 export const site = {
   name: "Dhrumil Bhut",
-  title: "Dhrumil Bhut | Backend & AI Systems Engineer",
-  headline: "Backend & AI Systems Engineer | Distributed Systems & AI Infrastructure",
+  title: "Dhrumil Bhut | Product Engineer",
+  headline: "Product Engineer | Backend Systems & Applied AI",
   url: "https://dhrumilbhut.com",
-  jobTitle: "Backend & AI Systems Engineer",
+  jobTitle: "Product Engineer",
   email: "dhrumilbhut@gmail.com",
   github: "https://github.com/dhrumilbhut",
   linkedin: "https://linkedin.com/in/dhrumilbhut",
@@ -29,11 +29,11 @@ export function formatYears(years: number): string {
 
 // Short summary used for social previews; the full summary adds the stack line.
 export function siteOgDescription(now: Date = new Date()): string {
-  return `Backend and AI Engineer with ${formatYears(yearsOfExperience(now))} years in production. Builds distributed systems and LLM infrastructure that stay correct when things fail.`;
+  return `Product Engineer with ${formatYears(yearsOfExperience(now))} years in production, backend-heavy full stack. Builds backend systems that stay correct when things fail, plus the UI that uses them.`;
 }
 
 export function siteDescription(now: Date = new Date()): string {
-  return `${siteOgDescription(now)} Stack: Node.js, TypeScript, Python. AI infra: RAG pipelines, LLM evaluation.`;
+  return `${siteOgDescription(now)} Stack: Node.js, TypeScript, Python. Applied AI: RAG, LLM evaluation.`;
 }
 
 export function formatDate(isoDate: string): string {

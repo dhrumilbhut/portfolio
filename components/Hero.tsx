@@ -26,7 +26,7 @@ const Hero = ({ serverYears }: { serverYears: number }) => {
       <div className="max-w-6xl mx-auto px-6 w-full py-24">
         <p className="flex items-center gap-2.5 font-mono text-xs tracking-[0.25em] uppercase text-muted mb-8 animate-fade-up">
           <span className="w-2 h-2 rounded-full bg-accent animate-pulse" aria-hidden="true" />
-          Backend &amp; AI Systems Engineer · Ahmedabad, IN
+          Product Engineer · Backend Systems &amp; Applied AI
         </p>
 
         <p className="font-serif italic text-2xl md:text-3xl text-muted mb-2 animate-fade-up">
@@ -39,9 +39,9 @@ const Hero = ({ serverYears }: { serverYears: number }) => {
         </h1>
 
         <p className="max-w-xl text-lg text-muted leading-relaxed mb-10 animate-fade-up-delay-2">
-          Backend and AI Engineer with {formatYears(years)} years in production. Builds{' '}
-          <strong className="text-foreground font-semibold">distributed systems and LLM infrastructure</strong>{' '}
-          that stay correct when things fail.
+          Product Engineer with {formatYears(years)} years in production, backend-heavy full stack. Builds{' '}
+          <strong className="text-foreground font-semibold">backend systems that stay correct when things fail</strong>,
+          plus the UI that uses them.
         </p>
 
         <div className="flex flex-wrap items-center gap-6 animate-fade-up-delay-3">

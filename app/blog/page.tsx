@@ -5,7 +5,7 @@ import { WritingRow, type WritingEntry } from "@/components/WritingList";
 export const metadata: Metadata = {
   title: "Writing",
   description:
-    "Writing on backend engineering, RAG pipelines, and production AI infrastructure.",
+    "Writing on backend engineering, RAG pipelines and applied AI in production.",
 };
 
 export default function BlogPage() {

@@ -35,7 +35,7 @@ const caseStudies: CaseStudy[] = [
     details: [
       'Open source behavioral regression testing tool for LLM apps, agents and RAG pipelines. Published on npm, listed on the GitHub Marketplace, CI green on Ubuntu, macOS and Windows, versioned releases and a full documentation site.',
       'Core engine runs each test case through the real pipeline multiple times and compares against a baseline using statistically honest methods: Wilson confidence intervals, Fisher exact test and case-stratified permutation tests. Reports not significant when the data does not support a conclusion rather than forcing a verdict.',
-      'Ships with RAG scorers (faithfulness at claim and answer level, retrieval with hit/recall/precision/MRR, contextRelevance per chunk), a local dashboard with run comparison and calibration views, a GitHub Action for CI and a fire-and-forget SDK that adds zero latency to the host pipeline.',
+      'Ships with RAG scorers (faithfulness at claim and answer level, retrieval with hit/recall/precision/MRR, contextRelevance per chunk), a lightweight local dashboard (same repo, built with AI assistants) with run comparison and calibration views, a GitHub Action for CI and a fire-and-forget SDK that adds zero latency to the host pipeline.',
     ],
     links: [
       { label: 'GitHub', href: 'https://github.com/dhrumilbhut/behavtest', icon: Github },
@@ -47,7 +47,7 @@ const caseStudies: CaseStudy[] = [
     name: 'ContextLens',
     subtitle: 'Self-Hosted RAG Observability Tool',
     details: [
-      'Self-hosted, Dockerized stack: Python SDK, FastAPI ingest API, Celery worker, PostgreSQL with pgvector, Redis and a dashboard, with landing page and docs site.',
+      'Self-hosted, Dockerized stack: Python SDK, FastAPI ingest API, Celery worker, PostgreSQL with pgvector, Redis and a lightweight dashboard (same repo, built with AI assistants), with landing page and docs site.',
       'Pipeline decomposes every LLM response into atomic claims, embeds claims and source chunks in a single batched API call, attributes each via cosine similarity and classifies failures as retrieval failures (chunk never fetched) or generation failures (LLM misrepresented a chunk it had). Validated on a real 14-query RAG run: initial 0.75 threshold misclassified paraphrased claims; fixed with a three-band confidence model and separate refusal detection.',
     ],
     links: [
@@ -59,7 +59,7 @@ const caseStudies: CaseStudy[] = [
     name: 'PayFlow',
     subtitle: 'Payment Processing System',
     details: [
-      'Async payment processing system with Node.js, RabbitMQ, PostgreSQL and Redis. Two-layer locking via Redis SET NX and PostgreSQL FOR UPDATE ensures no payment is double-processed under concurrent worker load.',
+      'Async payment processing system with Node.js, RabbitMQ, PostgreSQL and Redis. Two-layer locking via Redis SET NX and PostgreSQL FOR UPDATE ensures no payment is double-processed under concurrent worker load. A lightweight dashboard in the same repo shows payment statuses and lets you add and adjust payments, with every API called from the UI.',
       'Circuit breaker for fast-fail on gateway outages, exponential backoff retries via Dead Letter Exchange and a crash-recovery watchdog for zero stuck payments under failure. Deployed with 47 unit and integration tests covering state transitions, race conditions and webhook conflict resolution.',
     ],
     links: [{ label: 'GitHub', href: 'https://github.com/dhrumilbhut/PayFlow', icon: Github }],

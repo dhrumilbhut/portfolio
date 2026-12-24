@@ -27,7 +27,7 @@ const Contact = () => {
 
         <p className="max-w-md mx-auto text-[15px] text-muted leading-relaxed mb-12">
           Whether it&apos;s a side project, a collaboration, or just a chat about backend systems
-          and AI — my inbox is open.
+          and AI, my inbox is open.
         </p>
 
         <a

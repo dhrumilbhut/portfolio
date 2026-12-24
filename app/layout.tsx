@@ -44,10 +44,9 @@ export const generateMetadata = (): Metadata => ({
   description: siteDescription(),
   keywords: [
     "Dhrumil Bhut",
-    "Backend Engineer",
-    "AI Systems Engineer",
-    "Distributed Systems",
-    "AI Infrastructure",
+    "Product Engineer",
+    "Backend Systems",
+    "Applied AI",
     "Node.js",
     "TypeScript",
     "Python",
