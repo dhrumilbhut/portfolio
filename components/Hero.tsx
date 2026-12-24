@@ -25,12 +25,19 @@ const Hero = ({ serverYears }: { serverYears: number }) => {
       </div>
       <Rule />
 
-      {/* Profile row: framed monogram, name, title line */}
+      {/* Profile row: framed photo, name, title line */}
       <div className="flex items-center gap-4 p-4 animate-fade-in">
-        <div className="frame flex-shrink-0" aria-hidden="true">
-          <div className="frame-inner grid place-items-center w-16 h-16 sm:w-20 sm:h-20">
-            <span className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">DB</span>
-          </div>
+        <div className="frame flex-shrink-0">
+          {/* 240px source covers the 80px display size at 3x; eager since it is above the fold. */}
+          <img
+            src="/avatar.webp"
+            alt="Dhrumil Bhut"
+            width={240}
+            height={240}
+            fetchPriority="high"
+            decoding="async"
+            className="frame-inner block w-16 h-16 sm:w-20 sm:h-20 object-cover"
+          />
         </div>
         <div className="min-w-0">
           <p className="text-sm text-muted">Hi, I&apos;m</p>
