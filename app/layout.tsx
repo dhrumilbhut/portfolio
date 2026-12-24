@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
-import { site, siteDescription, siteOgDescription } from "@/lib/site";
+import { site, siteOgDescription } from "@/lib/site";
 import "./globals.css";
 
 // Fonts are self-hosted from app/fonts (Geist, SIL Open Font License) rather
@@ -37,7 +37,9 @@ export const generateMetadata = (): Metadata => ({
     default: site.title,
     template: "%s | Dhrumil Bhut",
   },
-  description: siteDescription(),
+  // The short summary (~155 chars) fits Google's snippet; the RSS feed keeps
+  // the longer siteDescription() with the stack line.
+  description: siteOgDescription(),
   keywords: [
     "Dhrumil Bhut",
     "Product Engineer",

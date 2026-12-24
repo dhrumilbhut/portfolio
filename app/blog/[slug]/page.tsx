@@ -6,7 +6,7 @@ import rehypePrettyCode from "rehype-pretty-code";
 import remarkGfm from "remark-gfm";
 import { mdxComponents } from "@/components/mdx";
 import { getAdjacentPosts, getAllPosts, getPostBySlug } from "@/lib/blog";
-import { formatDate, site } from "@/lib/site";
+import { formatDate, ogImage, pageAlternates, site } from "@/lib/site";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: post.frontmatter.title,
     description: post.frontmatter.description,
+    alternates: pageAlternates(`/blog/${post.slug}`),
     openGraph: {
       title: post.frontmatter.title,
       description: post.frontmatter.description,
@@ -31,16 +32,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       publishedTime: post.frontmatter.date,
       authors: [site.name],
       url: `${site.url}/blog/${post.slug}`,
-      // A page-level openGraph object replaces the root one, so the site-wide
-      // preview image (app/opengraph-image.png) has to be named again here.
-      images: [
-        {
-          url: "/opengraph-image.png",
-          width: 1200,
-          height: 630,
-          alt: `${site.name}, Product Engineer. Backend Systems and Applied AI.`,
-        },
-      ],
+      siteName: site.name,
+      images: [ogImage],
     },
   };
 }
@@ -71,13 +64,18 @@ export default async function BlogPostPage({ params }: Props) {
     },
   });
 
+  const postUrl = `${site.url}/blog/${post.slug}`;
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: post.frontmatter.title,
     description: post.frontmatter.description,
+    image: `${site.url}${ogImage.url}`,
     datePublished: post.frontmatter.date,
-    url: `${site.url}/blog/${post.slug}`,
+    // Posts have no separate "updated" field yet, so this mirrors the publish date.
+    dateModified: post.frontmatter.date,
+    url: postUrl,
+    mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
     author: {
       "@type": "Person",
       name: site.name,

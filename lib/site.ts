@@ -36,6 +36,24 @@ export function siteDescription(now: Date = new Date()): string {
   return `${siteOgDescription(now)} Stack: Node.js, TypeScript, Python. Applied AI: RAG, LLM evaluation.`;
 }
 
+// Social preview image (app/opengraph-image.png). A page that sets its own
+// openGraph object replaces the root one, so those pages pass this explicitly.
+export const ogImage = {
+  url: "/opengraph-image.png",
+  width: 1200,
+  height: 630,
+  alt: "Dhrumil Bhut, Product Engineer. Backend Systems and Applied AI. Builds backend systems that stay correct when things fail, plus the UI that uses them.",
+};
+
+// Canonical URL plus the RSS feed link. A page-level `alternates` replaces the
+// root one, so every page builds both through this helper.
+export function pageAlternates(path: string) {
+  return {
+    canonical: path,
+    types: { "application/rss+xml": "/feed.xml" },
+  };
+}
+
 export function formatDate(isoDate: string): string {
   return new Date(`${isoDate}T00:00:00Z`).toLocaleDateString("en-US", {
     year: "numeric",

@@ -2,11 +2,24 @@ import type { Metadata } from "next";
 import { getAllPosts } from "@/lib/blog";
 import { WritingRow, type WritingEntry } from "@/components/WritingList";
 import Section from "@/components/SectionHeading";
+import { ogImage, pageAlternates, site } from "@/lib/site";
+
+const description =
+  "Writing on backend engineering, RAG pipelines and applied AI in production.";
 
 export const metadata: Metadata = {
   title: "Writing",
-  description:
-    "Writing on backend engineering, RAG pipelines and applied AI in production.",
+  description,
+  alternates: pageAlternates("/blog"),
+  // Its own preview, so a shared /blog link does not look like the home page.
+  openGraph: {
+    title: `Writing | ${site.name}`,
+    description,
+    type: "website",
+    url: "/blog",
+    siteName: site.name,
+    images: [ogImage],
+  },
 };
 
 export default function BlogPage() {
