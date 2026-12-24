@@ -31,6 +31,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       publishedTime: post.frontmatter.date,
       authors: [site.name],
       url: `${site.url}/blog/${post.slug}`,
+      // A page-level openGraph object replaces the root one, so the site-wide
+      // preview image (app/opengraph-image.png) has to be named again here.
+      images: [
+        {
+          url: "/opengraph-image.png",
+          width: 1200,
+          height: 630,
+          alt: `${site.name}, Product Engineer. Backend Systems and Applied AI.`,
+        },
+      ],
     },
   };
 }
@@ -52,7 +62,7 @@ export default async function BlogPostPage({ params }: Props) {
           [
             rehypePrettyCode,
             {
-              theme: "min-dark",
+              theme: { dark: "min-dark", light: "min-light" },
               keepBackground: false,
             },
           ],
@@ -76,18 +86,18 @@ export default async function BlogPostPage({ params }: Props) {
   };
 
   return (
-    <div className="pt-32 pb-24">
-      <div className="max-w-3xl mx-auto px-6">
+    <div className="pb-16">
+      <div className="px-4 sm:px-6">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
         />
         <article>
-          <header>
-            <h1 className="font-serif font-medium text-4xl md:text-5xl leading-tight text-foreground">
+          <header className="pt-10 pb-8 border-b border-dashed border-border">
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight leading-tight text-foreground">
               {post.frontmatter.title}
             </h1>
-            <p className="mt-4 text-xs text-muted-foreground/50">
+            <p className="mt-4 font-mono text-xs text-muted">
               <time dateTime={post.frontmatter.date}>
                 {formatDate(post.frontmatter.date)}
               </time>{" "}
@@ -95,10 +105,7 @@ export default async function BlogPostPage({ params }: Props) {
             </p>
             <div className="mt-4 flex flex-wrap gap-1.5">
               {post.frontmatter.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="text-xs px-2 py-0.5 rounded bg-secondary border border-border/60 text-muted-foreground/70"
-                >
+                <span key={tag} className="chip !text-xs !px-2 !py-0.5">
                   {tag}
                 </span>
               ))}
@@ -106,13 +113,13 @@ export default async function BlogPostPage({ params }: Props) {
           </header>
           <div className="mt-10">{content}</div>
           {post.frontmatter.closing && (
-            <p className="mt-12 pt-8 border-t border-border text-[15px] text-muted-foreground leading-relaxed">
+            <p className="mt-12 pt-8 border-t border-dashed border-border text-[15px] text-muted leading-relaxed">
               {post.frontmatter.closing}
             </p>
           )}
         </article>
         <nav
-          className="mt-16 flex flex-col gap-3 text-sm sm:flex-row sm:items-center sm:justify-between"
+          className="mt-12 pt-6 border-t border-dashed border-border flex flex-col gap-3 text-sm sm:flex-row sm:items-center sm:justify-between"
           aria-label="Adjacent posts"
         >
           <span>
@@ -139,7 +146,7 @@ export default async function BlogPostPage({ params }: Props) {
         <p className="mt-10 text-sm">
           <Link
             href="/blog"
-            className="text-muted-foreground/50 hover:text-foreground transition-colors"
+            className="btn-secondary !py-1 !text-[13px]"
           >
             ← All posts
           </Link>

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useInView } from '@/hooks/useInView';
-import SectionHeading from '@/components/SectionHeading';
+import Section from '@/components/SectionHeading';
 import { useYearsOfExperience } from '@/hooks/useYearsOfExperience';
 import { formatYears } from '@/lib/site';
 
@@ -39,89 +39,85 @@ const StatCell = ({ to, suffix, label, decimals = 0, className = '' }: StatProps
   const display =
     decimals > 0 ? val.toFixed(decimals) : Math.round(val).toLocaleString('en-US');
   return (
-    <div ref={ref} className={`p-6 md:p-8 ${className}`}>
-      <p className="font-serif text-4xl md:text-5xl text-accent-light tabular-nums lining-nums">
+    <div ref={ref} className={`p-4 ${className}`}>
+      <p className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground tabular-nums">
         {display}
         {suffix}
       </p>
-      <p className="text-sm text-muted mt-2 leading-snug">{label}</p>
+      <p className="text-[13px] text-muted mt-1 leading-snug">{label}</p>
     </div>
   );
 };
 
 const About = ({ serverYears }: { serverYears: number }) => {
-  const { ref: headRef, revealStyle: headReveal } = useInView();
-  const { ref: bodyRef, revealStyle: bodyReveal } = useInView(120);
+  const { ref, revealStyle } = useInView();
   const years = useYearsOfExperience(serverYears);
   const stats = buildStats(years);
 
   return (
-    <section id="about" className="py-24">
-      <div className="max-w-6xl mx-auto px-6">
-        <div ref={headRef} style={headReveal}>
-          <SectionHeading number="01" label="About" tagline="The Engineer" />
+    <Section id="about" title="About" tagline="The Engineer">
+      <div ref={ref} style={revealStyle}>
+        <h3 className="text-xl sm:text-2xl font-semibold tracking-tight leading-snug text-foreground mb-5">
+          I build backend systems that{' '}
+          <em className="italic underline decoration-dashed decoration-muted/60 underline-offset-[6px]">stay correct</em>{' '}
+          when things fail, plus the UI that uses them.
+        </h3>
+
+        <p className="text-[15px] text-muted leading-relaxed mb-3">
+          Product Engineer with {formatYears(years)} years in production, backend-heavy full stack. I build
+          backend systems that stay correct when things fail, plus the UI that uses them, working with brand,
+          research, product and growth teams.
+        </p>
+        <p className="text-[15px] text-muted leading-relaxed mb-6">
+          Stack: <strong className="text-foreground font-semibold">Node.js, TypeScript, Python</strong>. Applied
+          AI: <strong className="text-foreground font-semibold">RAG, LLM evaluation</strong>.
+        </p>
+
+        {/* Stats: framed grid, 2 across on mobile, 4 across from sm */}
+        <div className="frame mb-4">
+          <div className="frame-inner grid grid-cols-2 sm:grid-cols-4">
+            {stats.map((s, i) => (
+              <StatCell
+                key={s.label}
+                {...s}
+                className={[
+                  i % 2 === 1 ? 'border-l border-dashed border-border' : '',
+                  i >= 2 ? 'border-t border-dashed border-border sm:border-t-0' : '',
+                  i === 2 ? 'sm:border-l sm:border-dashed sm:border-border' : '',
+                ].join(' ')}
+              />
+            ))}
+          </div>
         </div>
 
-        <div ref={bodyRef} style={bodyReveal} className="grid md:grid-cols-2 gap-12 md:gap-16 mt-12">
-          {/* Left — serif statement */}
-          <h2 className="font-serif font-medium text-4xl md:text-5xl leading-[1.15] text-foreground">
-            I build backend systems that{' '}
-            <em className="text-accent-light">stay correct</em> when things fail, plus the UI that uses them.
-          </h2>
-
-          {/* Right — summary, stats grid, currently, education */}
-          <div>
-            <p className="text-[15px] text-muted leading-relaxed mb-4">
-              Product Engineer with {formatYears(years)} years in production, backend-heavy full stack. I build
-              backend systems that stay correct when things fail, plus the UI that uses them, working with brand,
-              research, product and growth teams.
-            </p>
-            <p className="text-[15px] text-muted leading-relaxed mb-10">
-              Stack: <strong className="text-foreground font-semibold">Node.js, TypeScript, Python</strong>. Applied
-              AI: <strong className="text-foreground font-semibold">RAG, LLM evaluation</strong>.
-            </p>
-
-            {/* Stats — bordered 2×2 grid (cells 2/4 get a left rule, 3/4 a top rule) */}
-            <div className="grid grid-cols-2 border border-border rounded-2xl overflow-hidden">
-              {stats.map((s, i) => (
-                <StatCell
-                  key={s.label}
-                  {...s}
-                  className={`${i % 2 === 1 ? 'border-l border-border' : ''} ${i >= 2 ? 'border-t border-border' : ''}`}
-                />
-              ))}
-            </div>
-
-            {/* Currently — accent-edged callout */}
-            <div className="mt-6 rounded-xl border border-border border-l-2 border-l-accent bg-surface p-6">
-              <p className="font-mono text-[11px] tracking-[0.25em] uppercase text-accent-light mb-2">
-                Currently
-              </p>
+        <div className="grid sm:grid-cols-2 gap-4">
+          {/* Currently */}
+          <div className="frame">
+            <div className="frame-inner h-full p-4">
+              <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-faint mb-2">Currently</p>
               <p className="text-[15px] text-muted leading-relaxed">
                 <strong className="text-foreground font-semibold">Product Engineer at ZURU</strong>. In-house
                 platforms for ZURU&apos;s consumer brands (X-Shot, Bunch O Balloons, Robo Alive).
               </p>
             </div>
+          </div>
 
-            {/* Education */}
-            <div className="mt-4 rounded-xl border border-border bg-surface p-6">
-              <p className="font-mono text-[11px] tracking-[0.25em] uppercase text-accent-light mb-2">
-                Education
-              </p>
+          {/* Education */}
+          <div className="frame">
+            <div className="frame-inner h-full p-4">
+              <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-faint mb-2">Education</p>
               <p className="text-[15px] text-foreground font-semibold leading-relaxed">
                 B.E. Computer Science &amp; Engineering
               </p>
               <p className="text-[15px] text-muted leading-relaxed">
                 Darshan Institute of Engineering and Technology, Rajkot, India
               </p>
-              <p className="font-mono text-xs tracking-[0.2em] uppercase text-meta mt-3">
-                2020 to 2024 · CGPA: 8.74
-              </p>
+              <p className="font-mono text-xs text-muted mt-2">2020 to 2024 · CGPA: 8.74</p>
             </div>
           </div>
         </div>
       </div>
-    </section>
+    </Section>
   );
 };
 

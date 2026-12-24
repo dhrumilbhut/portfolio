@@ -1,12 +1,16 @@
 <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="32" height="32" rx="8" fill="#0A0A0A" />
+  <!-- Outer frame, matching the site's double-bordered avatar tile -->
+  <rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#161513" stroke="#3A3833" />
+  <!-- Inset panel -->
+  <rect x="2.5" y="2.5" width="27" height="27" rx="6" fill="#0D0C0A" stroke="#2C2A26" />
   <text
-    x="16.5"
-    y="22.5"
+    x="16"
+    y="21.4"
     text-anchor="middle"
-    font-family="Georgia, 'Times New Roman', serif"
-    font-size="16"
+    font-family="Geist, Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
+    font-size="14.5"
     font-weight="700"
-    letter-spacing="-0.5"
-  ><tspan fill="#F5F5F5">D</tspan><tspan fill="#8B5CF6">B</tspan></text>
+    letter-spacing="-0.6"
+    fill="#ECEBE8"
+  >DB</text>
 </svg>

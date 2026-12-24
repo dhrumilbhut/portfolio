@@ -1,15 +1,17 @@
 import type { Config } from "tailwindcss";
 import defaultTheme from "tailwindcss/defaultTheme";
 
-// Editorial dark theme — serif display, one violet accent, cyan metadata tint.
+// Monochrome framed theme. Every color is a CSS variable (RGB channels) defined
+// in globals.css, so the light/dark toggle only swaps variables and Tailwind
+// opacity modifiers (e.g. text-muted/70) keep working.
+const v = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
+
 const config: Config = {
-  darkMode: ["class"],
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
       fontFamily: {
         sans: ["var(--font-sans)", ...defaultTheme.fontFamily.sans],
-        serif: ["var(--font-serif)", ...defaultTheme.fontFamily.serif],
         mono: ["var(--font-mono)", ...defaultTheme.fontFamily.mono],
       },
       borderRadius: {
@@ -18,74 +20,40 @@ const config: Config = {
         sm: "calc(var(--radius) - 4px)",
       },
       colors: {
-        background: "#0A0A0A", // near-black page background
-        surface: "#141414", // card/section background, one step lighter
-        border: "#262626", // faint borders
-        foreground: "#F5F5F5", // primary text
+        background: v("background"), // page
+        surface: v("surface"), // outer card frame
+        "surface-2": v("surface-2"), // pills, buttons, raised chips
+        border: v("border"),
+        foreground: v("foreground"),
         muted: {
-          DEFAULT: "#A3A3A3", // secondary text (dates, meta)
-          foreground: "#A3A3A3",
+          DEFAULT: v("muted"),
+          foreground: v("muted"),
         },
+        faint: v("faint"), // dot grids, stripes, the quietest metadata
+        // Aliases still used by the blog/MDX and code block styles.
         accent: {
-          DEFAULT: "#8B5CF6", // violet — buttons, fills, emphasis
-          light: "#A78BFA", // violet tint — accent text on dark
-          foreground: "#F5F5F5",
+          DEFAULT: v("foreground"),
+          light: v("foreground"),
+          foreground: v("background"),
         },
-        meta: "#67E8F9", // cyan — small metadata (dates, coords)
-        // Semantic aliases still referenced by existing components/blog styles
+        meta: v("muted"),
         card: {
-          DEFAULT: "#141414",
-          foreground: "#F5F5F5",
+          DEFAULT: v("surface"),
+          foreground: v("foreground"),
         },
         secondary: {
-          DEFAULT: "#1A1A1A",
-          foreground: "#A3A3A3",
+          DEFAULT: v("surface-2"),
+          foreground: v("muted"),
         },
-        input: "#262626",
-        ring: "#8B5CF6",
+        input: v("border"),
+        ring: v("foreground"),
       },
-      keyframes: {
-        "accordion-down": {
-          from: {
-            height: "0",
-          },
-          to: {
-            height: "var(--radix-accordion-content-height)",
-          },
-        },
-        "accordion-up": {
-          from: {
-            height: "var(--radix-accordion-content-height)",
-          },
-          to: {
-            height: "0",
-          },
-        },
-      },
-      animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
-      },
-      container: {
-        center: true,
-        padding: {
-          DEFAULT: "1rem",
-          sm: "2rem",
-          lg: "4rem",
-          xl: "5rem",
-          "2xl": "6rem",
-        },
-        screens: {
-          sm: "640px",
-          md: "768px",
-          lg: "1024px",
-          xl: "1280px",
-          "2xl": "1536px",
-        },
+      maxWidth: {
+        column: "768px",
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [],
 };
 
 export default config;

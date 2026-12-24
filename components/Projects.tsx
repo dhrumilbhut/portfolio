@@ -1,10 +1,9 @@
 "use client";
 
 import { useState } from 'react';
-import { Github, ExternalLink, BookOpen, Package, ChevronLeft, ChevronRight, type LucideIcon } from 'lucide-react';
+import { Github, ExternalLink, BookOpen, Package, ChevronDown, type LucideIcon } from 'lucide-react';
 import { useInView } from '@/hooks/useInView';
-import SectionHeading from '@/components/SectionHeading';
-import DragScroll from '@/components/DragScroll';
+import Section from '@/components/SectionHeading';
 
 type CaseStudyLink = {
   label: string;
@@ -117,213 +116,147 @@ const projects: Project[] = [
   },
 ];
 
+// Featured case study: a dot-grid cover with the name and subtitle, then the
+// details and the project's links as pills.
 const CaseStudyCard = ({ study, index }: { study: CaseStudy; index: number }) => {
-  const { ref, revealStyle } = useInView(index * 120);
+  const { ref, revealStyle } = useInView(index * 80);
 
   return (
-    <article
-      ref={ref}
-      style={revealStyle}
-      className="glow-card group flex flex-col p-8 md:p-10 mb-12 last:mb-0"
-    >
-      <div className="flex items-start justify-between gap-3 mb-6">
-        <div className="flex-1 min-w-0">
-          <span className="outline-numeral block text-6xl md:text-7xl leading-none select-none" aria-hidden="true">
-            {String(index + 1).padStart(2, '0')}
-          </span>
-          <h3 className="font-serif font-medium text-3xl md:text-4xl text-foreground mt-5">
-            {study.name}
-          </h3>
-          <p className="font-mono text-xs tracking-[0.2em] uppercase text-meta mt-2.5">{study.subtitle}</p>
-        </div>
-        <div className="flex items-center gap-1 flex-shrink-0">
+    <article ref={ref} style={revealStyle} className="frame">
+      <div className="frame-inner dot-grid relative grid place-items-center px-6 py-10 sm:py-12" aria-hidden="true">
+        <span className="absolute top-2.5 left-3 font-mono text-[11px] text-faint">
+          {String(index + 1).padStart(2, '0')}
+        </span>
+        <p className="bg-background/80 rounded-lg px-4 py-1 text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+          {study.name}
+        </p>
+      </div>
+
+      <div className="px-3 pt-4 pb-3">
+        <h3 className="text-lg font-semibold tracking-tight text-foreground">{study.name}</h3>
+        <p className="font-mono text-[11px] tracking-[0.16em] uppercase text-muted mt-0.5">{study.subtitle}</p>
+
+        <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-faint mt-4 mb-2">Details</p>
+        <ul className="space-y-2.5">
+          {study.details.map((detail) => (
+            <li key={detail} className="flex gap-3 text-sm text-muted leading-relaxed">
+              <span className="mt-[9px] w-1 h-1 rounded-full bg-foreground/50 flex-shrink-0" aria-hidden="true" />
+              {detail}
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex flex-wrap gap-2 mt-5">
           {study.links.map(({ label, href, icon: Icon }) => (
             <a
               key={href}
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-1.5 text-muted-foreground/50 hover:text-foreground rounded-md transition-colors"
+              className="btn-secondary !py-1 !text-[13px]"
               aria-label={`${study.name} ${label}`}
-              title={label}
             >
-              <Icon className="w-4 h-4" />
+              <Icon className="w-3.5 h-3.5" aria-hidden="true" />
+              {label} ↗
             </a>
           ))}
         </div>
       </div>
-
-      <p className="font-mono text-[11px] tracking-[0.25em] uppercase text-accent-light mt-2 mb-2.5">
-        Details
-      </p>
-      <ul className="space-y-2.5">
-        {study.details.map((detail) => (
-          <li key={detail} className="flex gap-3 text-[15px] text-muted-foreground leading-relaxed">
-            <span className="mt-[10px] w-1 h-1 rounded-full bg-accent flex-shrink-0" />
-            {detail}
-          </li>
-        ))}
-      </ul>
     </article>
   );
 };
 
-const FeaturedCarousel = ({ studies }: { studies: CaseStudy[] }) => {
-  const [active, setActive] = useState(0);
-  const total = studies.length;
-  const go = (i: number) => setActive(((i % total) + total) % total);
-
-  return (
-    <div
-      onKeyDown={(e) => {
-        if (e.key === 'ArrowLeft') go(active - 1);
-        if (e.key === 'ArrowRight') go(active + 1);
-      }}
-    >
-      {/* Tabs */}
-      <div role="tablist" aria-label="Featured projects" className="flex flex-wrap items-center gap-2 mb-8">
-        {studies.map((s, i) => (
-          <button
-            key={s.name}
-            role="tab"
-            aria-selected={active === i}
-            onClick={() => setActive(i)}
-            className={`flex items-center gap-2 px-4 py-2 rounded-full border font-mono text-xs tracking-[0.1em] uppercase transition-colors duration-200 ${
-              active === i
-                ? 'border-accent text-accent-light bg-accent/10'
-                : 'border-border text-muted hover:text-foreground hover:border-foreground/30'
-            }`}
-          >
-            <span>{String(i + 1).padStart(2, '0')}</span>
-            <span className="hidden sm:inline normal-case tracking-normal">{s.name}</span>
-          </button>
-        ))}
-      </div>
-
-      {/* Active card */}
-      <CaseStudyCard key={studies[active].name} study={studies[active]} index={active} />
-
-      {/* Prev / position / next */}
-      <div className="flex items-center justify-between mt-6">
-        <button
-          onClick={() => go(active - 1)}
-          aria-label="Previous project"
-          className="p-2.5 rounded-full border border-border text-muted hover:text-foreground hover:border-accent/50 transition-colors duration-200"
-        >
-          <ChevronLeft className="w-4 h-4" />
-        </button>
-        <p className="font-mono text-xs tracking-[0.2em] text-muted">
-          {String(active + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-        </p>
-        <button
-          onClick={() => go(active + 1)}
-          aria-label="Next project"
-          className="p-2.5 rounded-full border border-border text-muted hover:text-foreground hover:border-accent/50 transition-colors duration-200"
-        >
-          <ChevronRight className="w-4 h-4" />
-        </button>
-      </div>
-    </div>
-  );
-};
-
 const ProjectCard = ({ project, index }: { project: Project; index: number }) => {
-  const { ref, revealStyle } = useInView((index % 3) * 60);
+  const { ref, revealStyle } = useInView((index % 2) * 60);
 
   return (
-    <div
-      ref={ref}
-      style={revealStyle}
-      className="glow-card group flex flex-col p-6 min-w-[280px] max-w-[320px] snap-start flex-shrink-0"
-    >
-      <div className="flex items-start justify-between gap-3 mb-3">
-        <span className="outline-numeral text-4xl leading-none select-none" aria-hidden="true">
-          {String(index + 1).padStart(2, '0')}
-        </span>
-        <div className="flex items-center gap-1 flex-shrink-0">
-          {project.github && (
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-1.5 text-muted-foreground/50 hover:text-foreground rounded-md transition-colors"
-              aria-label="GitHub"
-            >
-              <Github className="w-4 h-4" />
-            </a>
-          )}
-          {project.live && (
-            <a
-              href={project.live}
-              target={project.live !== '#' ? '_blank' : undefined}
-              rel="noopener noreferrer"
-              className="p-1.5 text-muted-foreground/50 hover:text-foreground rounded-md transition-colors"
-              aria-label="Live demo"
-            >
-              <ExternalLink className="w-4 h-4" />
-            </a>
-          )}
-        </div>
-      </div>
-
-      <h3 className="font-serif font-medium text-xl leading-snug text-foreground mb-3">
-        {project.name}
-      </h3>
-
-      <p className="text-sm text-muted-foreground leading-relaxed mb-5 flex-grow">
-        {project.description}
-      </p>
-
-      <div className="flex flex-wrap gap-1.5">
-        {project.tech.map((t) => (
-          <span
-            key={t}
-            className="font-mono text-xs border border-border rounded-full px-3 py-1 text-muted"
-          >
-            {t}
+    <div ref={ref} style={revealStyle} className="frame flex">
+      <div className="frame-inner flex flex-1 flex-col p-4">
+        <div className="flex items-start justify-between gap-3 mb-2">
+          <span className="font-mono text-[11px] text-faint" aria-hidden="true">
+            {String(index + 1).padStart(2, '0')}
           </span>
-        ))}
+          <div className="flex items-center gap-1 flex-shrink-0 -mt-1 -mr-1">
+            {project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-1.5 text-muted hover:text-foreground rounded-md transition-colors"
+                aria-label={`${project.name} on GitHub`}
+              >
+                <Github className="w-4 h-4" />
+              </a>
+            )}
+            {project.live && (
+              <a
+                href={project.live}
+                target={project.live !== '#' ? '_blank' : undefined}
+                rel="noopener noreferrer"
+                className="p-1.5 text-muted hover:text-foreground rounded-md transition-colors"
+                aria-label={`${project.name} live demo`}
+              >
+                <ExternalLink className="w-4 h-4" />
+              </a>
+            )}
+          </div>
+        </div>
+
+        <h3 className="text-base font-semibold leading-snug text-foreground mb-2">{project.name}</h3>
+
+        <p className="text-sm text-muted leading-relaxed mb-4 flex-grow">{project.description}</p>
+
+        <div className="flex flex-wrap gap-1.5">
+          {project.tech.map((t) => (
+            <span key={t} className="chip !text-xs !px-2 !py-0.5">
+              {t}
+            </span>
+          ))}
+        </div>
       </div>
     </div>
   );
 };
 
 const Projects = () => {
-  const { ref, revealStyle } = useInView();
-  const { ref: otherRef, revealStyle: otherReveal } = useInView();
+  // Other Projects starts collapsed: just the toggle button until clicked.
+  const [showOther, setShowOther] = useState(false);
 
   return (
-    <section id="projects" className="py-24">
-      <div className="max-w-6xl mx-auto px-6">
-        <div ref={ref} style={revealStyle} className="mb-14">
-          <SectionHeading
-            number="03"
-            label="Featured Work"
-            tagline="Case Studies, In Depth"
-            title="Featured Work"
-          />
-        </div>
-
-        <div className="mb-24">
-          <FeaturedCarousel studies={caseStudies} />
-        </div>
-
-        <div ref={otherRef} style={otherReveal} className="mb-10">
-          <SectionHeading
-            number="04"
-            label="Other Projects"
-            tagline="Under the Hood · Drag Scroll →"
-            title="Other Projects"
-          />
-        </div>
-
-        <DragScroll>
-          {projects.map((project, i) => (
-            <ProjectCard key={project.name} project={project} index={i} />
+    <>
+      <Section id="projects" title="Featured Work" tagline="Case Studies, In Depth">
+        <div className="space-y-4">
+          {caseStudies.map((study, i) => (
+            <CaseStudyCard key={study.name} study={study} index={i} />
           ))}
-        </DragScroll>
-      </div>
-    </section>
+        </div>
+      </Section>
+
+      <Section title="Other Projects" tagline="Under the Hood">
+        {showOther && (
+          <div id="other-projects" className="grid sm:grid-cols-2 gap-4 mb-4">
+            {projects.map((project, i) => (
+              <ProjectCard key={project.name} project={project} index={i} />
+            ))}
+          </div>
+        )}
+        <div className="flex justify-center">
+          <button
+            type="button"
+            onClick={() => setShowOther((s) => !s)}
+            aria-expanded={showOther}
+            aria-controls="other-projects"
+            className="btn-primary"
+          >
+            {showOther ? 'Show less' : `View all ${projects.length} projects`}
+            <ChevronDown
+              className={`w-4 h-4 transition-transform duration-200 ${showOther ? 'rotate-180' : ''}`}
+              aria-hidden="true"
+            />
+          </button>
+        </div>
+      </Section>
+    </>
   );
 };
 

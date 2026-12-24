@@ -22,14 +22,13 @@ export function useInView<T extends HTMLElement = HTMLDivElement>(delay = 0) {
     return () => obs.disconnect();
   }, []);
 
+  // Subtle reveal: a short fade and lift, no blur or scale.
   const revealStyle = {
     opacity: inView ? 1 : 0,
-    transform: inView ? 'translateY(0) scale(1)' : 'translateY(40px) scale(0.97)',
-    filter: inView ? 'blur(0px)' : 'blur(6px)',
+    transform: inView ? 'translateY(0)' : 'translateY(12px)',
     transition: [
-      'opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1)',
-      'transform 0.9s cubic-bezier(0.22, 1, 0.36, 1)',
-      'filter 0.9s cubic-bezier(0.22, 1, 0.36, 1)',
+      'opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1)',
+      'transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)',
     ].join(', '),
     transitionDelay: `${delay}ms`,
   };

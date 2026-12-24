@@ -1,7 +1,15 @@
 "use client";
 
+import { Github, Linkedin, Mail } from 'lucide-react';
 import { useYearsOfExperience } from '@/hooks/useYearsOfExperience';
-import { formatYears } from '@/lib/site';
+import { formatYears, site } from '@/lib/site';
+import Rule from '@/components/Rule';
+
+const socials = [
+  { label: 'GitHub', href: site.github, icon: Github },
+  { label: 'LinkedIn', href: site.linkedin, icon: Linkedin },
+  { label: 'Email', href: `mailto:${site.email}`, icon: Mail },
+];
 
 const Hero = ({ serverYears }: { serverYears: number }) => {
   const years = useYearsOfExperience(serverYears);
@@ -10,71 +18,65 @@ const Hero = ({ serverYears }: { serverYears: number }) => {
   };
 
   return (
-    <section className="relative min-h-screen flex flex-col justify-center pt-16 overflow-hidden">
-      {/* Soft accent glows anchoring the type */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-32 right-[-10%] w-[560px] h-[560px] rounded-full opacity-[0.07]"
-        style={{ background: 'radial-gradient(circle, #8B5CF6 0%, transparent 70%)' }}
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute bottom-[-20%] left-[-10%] w-[480px] h-[480px] rounded-full opacity-[0.05]"
-        style={{ background: 'radial-gradient(circle, #67E8F9 0%, transparent 70%)' }}
-      />
+    <section className="relative">
+      {/* Dot-grid banner */}
+      <div className="p-3">
+        <div className="dot-grid h-32 sm:h-44 rounded-md" aria-hidden="true" />
+      </div>
+      <Rule />
 
-      <div className="max-w-6xl mx-auto px-6 w-full py-24">
-        <p className="flex items-center gap-2.5 font-mono text-xs tracking-[0.25em] uppercase text-muted mb-8 animate-fade-up">
-          <span className="w-2 h-2 rounded-full bg-accent animate-pulse" aria-hidden="true" />
-          Product Engineer · Backend Systems &amp; Applied AI
-        </p>
+      {/* Profile row: framed monogram, name, title line */}
+      <div className="flex items-center gap-4 p-4 animate-fade-in">
+        <div className="frame flex-shrink-0" aria-hidden="true">
+          <div className="frame-inner grid place-items-center w-16 h-16 sm:w-20 sm:h-20">
+            <span className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">DB</span>
+          </div>
+        </div>
+        <div className="min-w-0">
+          <p className="text-sm text-muted">Hi, I&apos;m</p>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground leading-tight">
+            <span>Dhrumil</span> <span>Bhut</span>
+          </h1>
+          <p className="mt-1 flex items-center gap-2 text-[13px] text-muted">
+            <span className="w-1.5 h-1.5 rounded-full bg-foreground/70 flex-shrink-0" aria-hidden="true" />
+            Product Engineer · Backend Systems &amp; Applied AI
+          </p>
+        </div>
+      </div>
+      <Rule />
 
-        <p className="font-serif italic text-2xl md:text-3xl text-muted mb-2 animate-fade-up">
-          Hi, I&apos;m
-        </p>
-
-        <h1 className="font-serif font-medium leading-[1.05] mb-8 animate-fade-up-delay-1">
-          <span className="block text-6xl sm:text-7xl lg:text-8xl text-foreground">Dhrumil</span>
-          <span className="block text-6xl sm:text-7xl lg:text-8xl text-accent-light">Bhut</span>
-        </h1>
-
-        <p className="max-w-xl text-lg text-muted leading-relaxed mb-10 animate-fade-up-delay-2">
+      <div className="p-4 animate-fade-in-1">
+        <p className="text-[15px] sm:text-base text-muted leading-relaxed mb-6">
           Product Engineer with {formatYears(years)} years in production, backend-heavy full stack. Builds{' '}
           <strong className="text-foreground font-semibold">backend systems that stay correct when things fail</strong>,
           plus the UI that uses them.
         </p>
 
-        <div className="flex flex-wrap items-center gap-6 animate-fade-up-delay-3">
-          <button
-            onClick={() => scrollTo('contact')}
-            className="btn-accent px-7 py-3 text-sm font-semibold rounded-lg"
-          >
+        <div className="flex flex-wrap items-center gap-2.5 mb-6">
+          <button onClick={() => scrollTo('contact')} className="btn-primary">
             Let&apos;s talk →
           </button>
-          <button
-            onClick={() => scrollTo('projects')}
-            className="text-sm font-medium text-foreground border-b border-foreground/40 pb-0.5 hover:border-foreground transition-colors"
-          >
+          <button onClick={() => scrollTo('projects')} className="btn-secondary">
             View selected work
           </button>
-          <a
-            href="/resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm font-medium text-muted border-b border-transparent pb-0.5 hover:text-foreground hover:border-foreground/40 transition-colors"
-          >
+          <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="btn-secondary">
             Resume ↗
           </a>
         </div>
-      </div>
 
-      {/* Bottom strip — scroll cue */}
-      <div className="absolute bottom-6 left-0 right-0">
-        <div className="max-w-6xl mx-auto px-6 flex items-end justify-center">
-          <div className="hidden sm:flex flex-col items-center gap-2">
-            <span className="font-mono text-[10px] tracking-[0.3em] uppercase text-muted/70">Scroll</span>
-            <span className="w-px h-8 bg-border" aria-hidden="true" />
-          </div>
+        <div className="flex flex-wrap gap-2">
+          {socials.map(({ label, href, icon: Icon }) => (
+            <a
+              key={label}
+              href={href}
+              target={href.startsWith('http') ? '_blank' : undefined}
+              rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+              className="btn-secondary !py-1 !text-[13px]"
+            >
+              <Icon className="w-3.5 h-3.5" aria-hidden="true" />
+              {label}
+            </a>
+          ))}
         </div>
       </div>
     </section>

@@ -1,33 +1,29 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { Effects } from "@/components/Effects";
-import ScrollProgress from "@/components/ScrollProgress";
+import BackToTop from "@/components/BackToTop";
 import { site, siteDescription, siteOgDescription } from "@/lib/site";
 import "./globals.css";
 
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+// Fonts are self-hosted from app/fonts (Geist, SIL Open Font License) rather
+// than fetched from Google Fonts at build time, which failed on Vercel.
+const geist = localFont({
+  src: "./fonts/Geist-Variable.woff2",
+  weight: "100 900",
   variable: "--font-sans",
   display: "swap",
 });
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-  style: ["normal", "italic"],
-  variable: "--font-serif",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const geistMono = localFont({
+  src: "./fonts/GeistMono-Variable.woff2",
+  weight: "100 900",
   variable: "--font-mono",
   display: "swap",
 });
+
+// Runs before first paint so a stored light-theme choice never flashes dark.
+const themeScript = `try{if(localStorage.getItem("theme")==="light")document.documentElement.classList.add("light")}catch(e){}`;
 
 // Regenerate every page daily so server-rendered copy, including the
 // years-of-experience figure in text and metadata, stays current without a redeploy.
@@ -71,7 +67,7 @@ export const generateMetadata = (): Metadata => ({
   },
   icons: {
     // Versioned query string busts the browser's notoriously sticky favicon cache.
-    icon: "/favicon.svg?v=2",
+    icon: "/favicon.svg?v=3",
   },
 });
 
@@ -82,18 +78,24 @@ export default function RootLayout({
 }>) {
   return (
     // suppressHydrationWarning: browser extensions inject attributes onto <html>
-    // (e.g. data-qb-installed) before React hydrates. Only affects this element.
+    // (e.g. data-qb-installed) before React hydrates, and the theme script may add
+    // the "light" class. Only affects this element.
     <html
       lang="en"
-      className={`${jakarta.variable} ${playfair.variable} ${jetbrainsMono.variable}`}
+      className={`${geist.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="flex flex-col min-h-screen">
-        <ScrollProgress />
-        <Effects />
-        <Header />
-        <main className="flex-grow">{children}</main>
-        <Footer />
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body>
+        {/* Centered column with dashed side rails running the full page height */}
+        <div className="relative mx-auto flex min-h-screen max-w-column flex-col border-x border-dashed border-border">
+          <Header />
+          <main className="flex-grow">{children}</main>
+          <Footer />
+        </div>
+        <BackToTop />
       </body>
     </html>
   );

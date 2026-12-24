@@ -1,7 +1,9 @@
 "use client";
 
+import { useState } from 'react';
+import { Briefcase, ChevronDown } from 'lucide-react';
 import { useInView } from '@/hooks/useInView';
-import SectionHeading from '@/components/SectionHeading';
+import Section from '@/components/SectionHeading';
 
 type Role = {
   title: string;
@@ -34,80 +36,84 @@ const roles: Role[] = [
   },
 ];
 
-const TimelineItem = ({ role, index }: { role: Role; index: number }) => {
-  const { ref, revealStyle } = useInView(index * 120);
+// One role: a summary row (icon, company, title, dates) that toggles the
+// details beneath it. Open by default so every bullet is visible on load.
+const RoleItem = ({ role, index }: { role: Role; index: number }) => {
+  const { ref, revealStyle } = useInView(index * 80);
+  const [open, setOpen] = useState(true);
+  const panelId = `role-${index}`;
 
   return (
-    <div ref={ref} style={revealStyle} className="relative pl-10 md:pl-14 pb-12 last:pb-0">
-      {/* Rail dot */}
-      <span
-        className={`absolute left-0 top-8 -translate-x-1/2 w-3 h-3 rounded-full border-2 ${
-          role.current
-            ? 'bg-accent border-accent shadow-[0_0_12px_rgba(139,92,246,0.6)]'
-            : 'bg-background border-border'
-        }`}
-        aria-hidden="true"
-      />
+    <div ref={ref} style={revealStyle} className="border-b border-dashed border-border last:border-0 pb-4 last:pb-0">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        aria-controls={panelId}
+        className="group flex w-full items-center gap-3 text-left"
+      >
+        <span className="frame !p-1 flex-shrink-0" aria-hidden="true">
+          <span className="frame-inner grid place-items-center w-9 h-9">
+            <Briefcase className="w-4 h-4 text-foreground/80" />
+          </span>
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="flex items-center gap-2">
+            <span className="text-base font-semibold text-foreground">{role.company}</span>
+            {role.current && <span className="w-1.5 h-1.5 rounded-full bg-foreground/70" aria-hidden="true" />}
+          </span>
+          <span className="block text-[13px] text-muted">{role.title}</span>
+        </span>
+        <span className="text-right flex-shrink-0">
+          <span className="block text-[13px] font-medium text-foreground">{role.period}</span>
+          <span className="block text-[13px] text-muted">{role.location}</span>
+        </span>
+        <ChevronDown
+          className={`w-4 h-4 text-muted flex-shrink-0 transition-transform duration-200 group-hover:text-foreground ${
+            open ? 'rotate-180' : ''
+          }`}
+          aria-hidden="true"
+        />
+      </button>
 
-      <div className="glow-card p-6 md:p-8">
-        <p className="font-mono text-xs tracking-[0.2em] uppercase text-meta mb-2">
-          {role.period} · {role.location}
-        </p>
-        <h3 className="font-serif font-medium text-2xl md:text-3xl text-foreground">
-          {role.company}
-        </h3>
-        <p className="font-mono text-xs tracking-[0.2em] uppercase text-accent-light mt-1.5 mb-5">
-          {role.title}
-        </p>
-        {role.description && (
-          <p className="text-[15px] text-muted leading-relaxed mb-5">{role.description}</p>
-        )}
+      {open && (
+        <div id={panelId} className="mt-4 sm:pl-[3.75rem]">
+          {role.description && (
+            <p className="text-[15px] text-muted leading-relaxed mb-4">{role.description}</p>
+          )}
 
-        <ul className={`space-y-2.5 ${role.tech?.length ? 'mb-6' : ''}`}>
-          {role.bullets.map((bullet) => (
-            <li key={bullet} className="flex gap-3 text-sm text-muted leading-relaxed">
-              <span className="mt-[9px] w-1 h-1 rounded-full bg-accent flex-shrink-0" />
-              {bullet}
-            </li>
-          ))}
-        </ul>
-
-        {role.tech && role.tech.length > 0 && (
-          <div className="flex flex-wrap gap-2">
-            {role.tech.map((t) => (
-              <span
-                key={t}
-                className="font-mono text-xs border border-border rounded-full px-3 py-1 text-muted"
-              >
-                {t}
-              </span>
+          <ul className={`space-y-2.5 ${role.tech?.length ? 'mb-4' : ''}`}>
+            {role.bullets.map((bullet) => (
+              <li key={bullet} className="flex gap-3 text-sm text-muted leading-relaxed">
+                <span className="mt-[9px] w-1 h-1 rounded-full bg-foreground/50 flex-shrink-0" aria-hidden="true" />
+                {bullet}
+              </li>
             ))}
-          </div>
-        )}
-      </div>
+          </ul>
+
+          {role.tech && role.tech.length > 0 && (
+            <div className="flex flex-wrap gap-2">
+              {role.tech.map((t) => (
+                <span key={t} className="chip">
+                  {t}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 };
 
-const Experience = () => {
-  const { ref, revealStyle } = useInView();
-
-  return (
-    <section id="experience" className="py-24">
-      <div className="max-w-6xl mx-auto px-6">
-        <div ref={ref} style={revealStyle} className="mb-14">
-          <SectionHeading number="02" label="Experience" tagline="The Path" title="Where I've Shipped" />
-        </div>
-
-        {/* Timeline rail */}
-        <div className="relative border-l border-border ml-1.5">
-          {roles.map((role, i) => (
-            <TimelineItem key={role.company} role={role} index={i} />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
+const Experience = () => (
+  <Section id="experience" title="Where I've Shipped" tagline="The Path">
+    <div className="space-y-4">
+      {roles.map((role, i) => (
+        <RoleItem key={role.company} role={role} index={i} />
+      ))}
+    </div>
+  </Section>
+);
 
 export default Experience;

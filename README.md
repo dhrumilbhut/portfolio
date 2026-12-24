@@ -1,50 +1,76 @@
-# React + TypeScript + Vite
+# dhrumilbhut.com
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio and blog of Dhrumil Bhut, Product Engineer (backend systems and applied AI). Live at [dhrumilbhut.com](https://dhrumilbhut.com).
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- [Next.js 15](https://nextjs.org) (App Router) with React 19 and TypeScript
+- Tailwind CSS 3, themed through CSS variables (dark by default, with a light/dark toggle)
+- MDX blog posts via `next-mdx-remote`, with syntax highlighting from `rehype-pretty-code` and Shiki
+- Geist and Geist Mono, self-hosted from `app/fonts` (no Google Fonts request at build time)
+- Deployed on Vercel
 
-## Expanding the ESLint configuration
+## Getting started
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+Requires Node.js 18.18 or newer (20+ recommended).
 
-- Configure the top-level `parserOptions` property like this:
-
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # production build
+npm run start   # serve the production build
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+There is no lint or test script. `npm run build` type-checks the project and is the check to run before pushing.
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
+## Where the content lives
 
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
+All page copy is plain data in the components, so most edits are a single file:
+
+| What | File |
+| --- | --- |
+| Name, title, email, social links, meta descriptions | `lib/site.ts` |
+| Hero (intro, call-to-action buttons) | `components/Hero.tsx` |
+| About summary, stats, current role, education | `components/About.tsx` |
+| Work experience | `components/Experience.tsx` (`roles` array) |
+| Featured case studies and other projects | `components/Projects.tsx` (`caseStudies` and `projects` arrays) |
+| Skills | `components/Skills.tsx` (`categories` array) |
+| Contact section | `components/Contact.tsx` |
+| Blog posts | `content/blog/*.mdx` |
+| External (Medium) posts shown under Writing | `lib/external-posts.ts` |
+| Resume PDF linked from the header and hero | `public/resume.pdf` |
+| Social preview image | `app/opengraph-image.png`, `app/twitter-image.png` |
+
+The "years in production" figure is not hardcoded: it is calculated from `careerStart` in `lib/site.ts` and refreshes daily.
+
+## Writing a blog post
+
+Add a file to `content/blog/`. The filename becomes the URL slug.
+
+```mdx
+---
+title: "Post title"
+description: "Meta description, under 160 characters."
+date: "2026-06-01"
+tags: ["RAG", "Backend"]
+draft: false
+closing: "Optional closing line shown after the post."
+---
+
+Post body in Markdown or MDX.
+```
+
+Posts with `draft: true` show in development but are left out of production builds. New posts appear automatically on `/blog`, in the home page Writing section, in `/feed.xml` and in `/sitemap.xml`.
+
+## Project structure
+
+```
+app/            routes, root layout, global styles, fonts, social preview image
+  blog/         blog index and post pages
+  feed.xml/     RSS feed
+components/     page sections and shared pieces (Section, Rule, ThemeToggle, BackToTop)
+content/blog/   MDX posts
+hooks/          scroll reveal and years-of-experience hooks
+lib/            site config, blog loader, external posts
+public/         favicon and resume
 ```

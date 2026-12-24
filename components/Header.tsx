@@ -3,6 +3,8 @@
 import { useState, useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
+import Rule from '@/components/Rule';
+import ThemeToggle from '@/components/ThemeToggle';
 
 const navLinks = [
   { label: 'About', id: 'about' },
@@ -14,18 +16,11 @@ const navLinks = [
 ];
 
 const Header = () => {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
   const pathname = usePathname();
   const router = useRouter();
   const isHome = pathname === '/';
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   // Track which section is currently in the upper portion of the viewport
   useEffect(() => {
@@ -58,65 +53,64 @@ const Header = () => {
     setMobileOpen(false);
   };
 
+  const linkClass = (id: string) =>
+    `transition-colors duration-200 ${
+      isHome && activeSection === id ? 'text-foreground' : 'text-muted hover:text-foreground'
+    }`;
+
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-background/90 backdrop-blur-md border-b border-border' : 'bg-transparent'
-      }`}
-    >
-      <div className="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
+    <header className="sticky top-0 z-50 bg-background/85 backdrop-blur-md">
+      <div className="flex items-center justify-between h-14 px-4">
         <a
           href="/"
-          className="font-serif text-lg font-semibold tracking-tight text-foreground hover:text-foreground/70 transition-colors"
+          className="text-[15px] font-semibold tracking-tight text-foreground hover:text-foreground/70 transition-colors"
         >
-          Dhrumil <span className="text-accent-light">B.</span>
+          Dhrumil <span className="text-muted">B.</span>
         </a>
 
-        <nav className="hidden md:flex items-center gap-7">
+        <nav className="hidden md:flex items-center gap-5">
           {navLinks.map(link => (
             <button
               key={link.id}
               onClick={() => scrollTo(link.id)}
-              className={`font-mono text-[11px] tracking-[0.2em] uppercase transition-colors duration-200 ${
-                isHome && activeSection === link.id
-                  ? 'text-accent-light'
-                  : 'text-muted hover:text-foreground'
-              }`}
+              className={`text-[13px] ${linkClass(link.id)}`}
             >
               {link.label}
             </button>
           ))}
+          <ThemeToggle />
           <a
             href="/resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono text-[11px] tracking-[0.2em] uppercase bg-foreground text-background px-5 py-2 rounded-full hover:bg-foreground/85 transition-colors"
+            className="btn-primary !px-3 !py-1 !text-[13px]"
           >
             Resume ↗
           </a>
         </nav>
 
-        <button
-          className="md:hidden text-muted-foreground hover:text-foreground transition-colors"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle menu"
-        >
-          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
+        <div className="md:hidden flex items-center gap-1">
+          <ThemeToggle />
+          <button
+            className="p-1.5 text-muted hover:text-foreground transition-colors"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden bg-background/95 backdrop-blur-md border-b border-border">
-          <nav className="flex flex-col max-w-6xl mx-auto px-6 py-4">
+        <div className="md:hidden">
+          <Rule />
+          <nav className="flex flex-col px-4 py-2">
             {navLinks.map(link => (
               <button
                 key={link.id}
                 onClick={() => scrollTo(link.id)}
-                className={`text-left py-3 font-mono text-xs tracking-[0.2em] uppercase border-b border-border/40 last:border-0 transition-colors ${
-                  isHome && activeSection === link.id
-                    ? 'text-accent-light'
-                    : 'text-muted hover:text-foreground'
-                }`}
+                className={`text-left py-2.5 text-sm border-b border-dashed border-border last:border-0 ${linkClass(link.id)}`}
               >
                 {link.label}
               </button>
@@ -125,13 +119,14 @@ const Header = () => {
               href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 font-mono text-xs tracking-[0.2em] uppercase text-foreground"
+              className="mt-3 mb-2 btn-primary self-start"
             >
               Resume ↗
             </a>
           </nav>
         </div>
       )}
+      <Rule />
     </header>
   );
 };

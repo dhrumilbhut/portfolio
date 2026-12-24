@@ -40,7 +40,7 @@ export const mdxComponents: MDXComponents = {
       {...props}
     />
   ),
-  hr: () => <hr className="my-12 border-border" />,
+  hr: () => <hr className="my-12 border-dashed border-border" />,
   code: (props) => {
     // Block code inside <pre> is tagged by rehype-pretty-code; leave it alone.
     if ("data-language" in props) return <code {...props} />;
