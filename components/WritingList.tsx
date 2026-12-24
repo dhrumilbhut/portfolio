@@ -1,18 +1,17 @@
 "use client";
 
-import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { useInView } from '@/hooks/useInView';
 import Section from '@/components/SectionHeading';
+import { site } from '@/lib/site';
 
+// One Medium post. Every entry links out to Medium.
 export type WritingEntry = {
   title: string;
   date: string; // ISO
   tags: string[];
   preview: string;
   href: string;
-  external: boolean;
-  readingTime?: string;
 };
 
 const formatDate = (iso: string) => {
@@ -29,10 +28,7 @@ const rowClassName =
 const RowContent = ({ entry }: { entry: WritingEntry }) => (
   <div className="flex items-start justify-between gap-4">
     <div className="flex-1 min-w-0">
-      <p className="font-mono text-xs text-muted mb-1.5">
-        {formatDate(entry.date)}
-        {entry.readingTime ? ` · ${entry.readingTime}` : ''}
-      </p>
+      <p className="font-mono text-xs text-muted mb-1.5">{formatDate(entry.date)}</p>
       <h3 className="text-base sm:text-[17px] font-semibold leading-snug text-foreground/90 group-hover:text-foreground transition-colors duration-200 mb-1.5">
         {entry.title}
       </h3>
@@ -52,28 +48,20 @@ const RowContent = ({ entry }: { entry: WritingEntry }) => (
   </div>
 );
 
-export const WritingRow = ({ entry, index }: { entry: WritingEntry; index: number }) => {
+const WritingRow = ({ entry, index }: { entry: WritingEntry; index: number }) => {
   const { ref, revealStyle } = useInView<HTMLAnchorElement>(index * 60);
 
-  if (entry.external) {
-    return (
-      <a
-        ref={ref}
-        href={entry.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        style={revealStyle}
-        className={rowClassName}
-      >
-        <RowContent entry={entry} />
-      </a>
-    );
-  }
-
   return (
-    <Link ref={ref} href={entry.href} style={revealStyle} className={rowClassName}>
+    <a
+      ref={ref}
+      href={entry.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      style={revealStyle}
+      className={rowClassName}
+    >
       <RowContent entry={entry} />
-    </Link>
+    </a>
   );
 };
 
@@ -83,12 +71,14 @@ const WritingList = ({ entries }: { entries: WritingEntry[] }) => (
     title="Writing"
     tagline="Notes from Production"
     action={
-      <Link
-        href="/blog"
+      <a
+        href={site.medium}
+        target="_blank"
+        rel="noopener noreferrer"
         className="text-[13px] text-muted hover:text-foreground transition-colors whitespace-nowrap"
       >
-        All posts →
-      </Link>
+        All posts on Medium ↗
+      </a>
     }
   >
     {entries.map((entry, i) => (

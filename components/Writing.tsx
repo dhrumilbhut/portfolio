@@ -1,33 +1,18 @@
-import { getAllPosts } from '@/lib/blog';
-import { externalPosts } from '@/lib/external-posts';
+import { getMediumPosts } from '@/lib/medium';
 import WritingList, { type WritingEntry } from '@/components/WritingList';
 
-// Server component: merges MDX blog posts with legacy external Medium posts,
-// newest first, capped at 5 — the "Recent Writing" data behind the existing
-// Writing section design.
-const Writing = () => {
-  const internal: WritingEntry[] = getAllPosts().map((post) => ({
-    title: post.frontmatter.title,
-    date: post.frontmatter.date,
-    tags: post.frontmatter.tags,
-    preview: post.frontmatter.description,
-    href: `/blog/${post.slug}`,
-    external: false,
-    readingTime: post.readingTime,
-  }));
+// Server component: the latest Medium posts (newest first, capped in
+// lib/medium.ts), read from the Medium RSS feed with a saved fallback.
+const Writing = async () => {
+  const posts = await getMediumPosts();
 
-  const external: WritingEntry[] = externalPosts.map((post) => ({
+  const entries: WritingEntry[] = posts.map((post) => ({
     title: post.title,
     date: post.date,
     tags: post.tags,
     preview: post.preview,
     href: post.link,
-    external: true,
   }));
-
-  const entries = [...internal, ...external]
-    .sort((a, b) => (a.date < b.date ? 1 : -1))
-    .slice(0, 5);
 
   return <WritingList entries={entries} />;
 };

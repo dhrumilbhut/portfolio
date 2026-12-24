@@ -1,12 +1,12 @@
 # dhrumilbhut.com
 
-Personal portfolio and blog of Dhrumil Bhut, Product Engineer (backend systems and applied AI). Live at [dhrumilbhut.com](https://dhrumilbhut.com).
+Personal portfolio of Dhrumil Bhut, Product Engineer (backend systems and applied AI). Live at [dhrumilbhut.com](https://dhrumilbhut.com).
 
 ## Stack
 
 - [Next.js 15](https://nextjs.org) (App Router) with React 19 and TypeScript
 - Tailwind CSS 3, themed through CSS variables (dark by default, with a light/dark toggle)
-- MDX blog posts via `next-mdx-remote`, with syntax highlighting from `rehype-pretty-code` and Shiki
+- Writing section pulled from Medium's RSS feed, with a saved fallback
 - Geist and Geist Mono, self-hosted from `app/fonts` (no Google Fonts request at build time)
 - Deployed on Vercel
 
@@ -36,41 +36,26 @@ All page copy is plain data in the components, so most edits are a single file:
 | Featured case studies and other projects | `components/Projects.tsx` (`caseStudies` and `projects` arrays) |
 | Skills | `components/Skills.tsx` (`categories` array) |
 | Contact section | `components/Contact.tsx` |
-| Blog posts | `content/blog/*.mdx` |
-| External (Medium) posts shown under Writing | `lib/external-posts.ts` |
+| Medium posts shown under Writing | Medium itself (see below); fallback and overrides in `lib/external-posts.ts` |
 | Resume PDF linked from the header and hero | `public/resume.pdf` |
 | Social preview image | `app/opengraph-image.png`, `app/twitter-image.png` |
 
 The "years in production" figure is not hardcoded: it is calculated from `careerStart` in `lib/site.ts` and refreshes daily.
 
-## Writing a blog post
+## Writing
 
-Add a file to `content/blog/`. The filename becomes the URL slug.
+Posts live on [Medium](https://medium.com/@dhrumilbhut). The home page reads the Medium RSS feed (`lib/medium.ts`) and shows the latest 5, refreshed daily, so a new Medium post appears on the site within a day without a code change.
 
-```mdx
----
-title: "Post title"
-description: "Meta description, under 160 characters."
-date: "2026-06-01"
-tags: ["RAG", "Backend"]
-draft: false
-closing: "Optional closing line shown after the post."
----
+`lib/external-posts.ts` holds saved copies of those posts. They are used if Medium cannot be reached, and an entry whose `link` matches a feed post overrides its title, preview and tags (useful for a hand-written preview, or a title Medium truncates in its feed).
 
-Post body in Markdown or MDX.
-```
-
-Posts with `draft: true` show in development but are left out of production builds. New posts appear automatically on `/blog`, in the home page Writing section, in `/feed.xml` and in `/sitemap.xml`.
+The old `/blog` and `/feed.xml` addresses redirect permanently to Medium (`next.config.ts`).
 
 ## Project structure
 
 ```
 app/            routes, root layout, global styles, fonts, social preview image
-  blog/         blog index and post pages
-  feed.xml/     RSS feed
 components/     page sections and shared pieces (Section, Rule, ThemeToggle, BackToTop)
-content/blog/   MDX posts
 hooks/          scroll reveal and years-of-experience hooks
-lib/            site config, blog loader, external posts
+lib/            site config, Medium feed reader, saved posts
 public/         favicon and resume
 ```

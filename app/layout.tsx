@@ -37,8 +37,7 @@ export const generateMetadata = (): Metadata => ({
     default: site.title,
     template: "%s | Dhrumil Bhut",
   },
-  // The short summary (~155 chars) fits Google's snippet; the RSS feed keeps
-  // the longer siteDescription() with the stack line.
+  // The short summary (~155 chars) fits Google's snippet.
   description: siteOgDescription(),
   keywords: [
     "Dhrumil Bhut",
@@ -64,7 +63,7 @@ export const generateMetadata = (): Metadata => ({
   },
   alternates: {
     types: {
-      "application/rss+xml": "/feed.xml",
+      "application/rss+xml": site.mediumFeed,
     },
   },
   icons: {

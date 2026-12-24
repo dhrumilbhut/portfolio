@@ -40,7 +40,7 @@ const personJsonLd = {
     "LLM evaluation",
   ],
   email: `mailto:${site.email}`,
-  sameAs: [site.github, site.linkedin],
+  sameAs: [site.github, site.linkedin, site.medium],
 };
 
 export default function Home() {

@@ -127,11 +127,3 @@
     animation: none;
   }
 }
-
-/* Code blocks: rehype-pretty-code emits both themes as CSS variables. */
-[data-rehype-pretty-code-figure] code span {
-  color: var(--shiki-dark);
-}
-html.light [data-rehype-pretty-code-figure] code span {
-  color: var(--shiki-light);
-}
